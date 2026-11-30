@@ -1,37 +1,37 @@
-import React, { useEffect } from 'react';
-import { ThemeProvider } from './contexts/ThemeContext';
-import ThemeToggle from './components/ThemeToggle';
-import Welcome from './components/Welcome';
-import Hero from './components/Hero';
-import About from './components/About';
-import Skills from './components/Skills';
-import Projects from './components/Projects';
-// import Experience from './components/Experience';
-import Contact from './components/Contact';
-import { initScrollReveal } from './utils/scrollReveal';
-import FeaturesServices from './components/FeaturesServices';
+import React, { useEffect } from "react";
+import Navigation from "./components/Navigation";
+import Hero from "./components/Hero";
+import About from "./components/About";
+import Skills from "./components/Skills";
+import Projects from "./components/Projects";
+import FeaturesServices from "./components/FeaturesServices";
+import Contact from "./components/Contact";
+import { initScrollReveal } from "./utils/scrollReveal";
 
-function App() {
+export default function App() {
   useEffect(() => {
-    // Initialize scroll reveal animations
-    initScrollReveal();
+    const cleanup = initScrollReveal();
+    return cleanup;
   }, []);
 
   return (
-    <ThemeProvider>
-      <div className="app">
-        <ThemeToggle />
-        <Welcome/>
+    <div className="app-shell">
+      <div className="ambient ambient-one" aria-hidden="true" />
+      <div className="ambient ambient-two" aria-hidden="true" />
+      <Navigation/>
+      <main>
         <Hero />
         <About />
         <Skills />
         <Projects />
-        {/* <Experience /> */}
-        <FeaturesServices/>
+        <FeaturesServices />
         <Contact />
-      </div>
-    </ThemeProvider>
+      </main>
+      <footer className="site-footer">
+        <span>© {new Date().getFullYear()} Bhumika Mourya</span>
+        <span>Designed with intention · Built with React</span>
+        <a href="#top" onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: "smooth" }); }}>Back to top ↑</a>
+      </footer>
+    </div>
   );
 }
-
-export default App;

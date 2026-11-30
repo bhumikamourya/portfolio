@@ -1,103 +1,39 @@
 import React from "react";
-const Hero = () => {
-  const scrollToSection = (id) => {
-    document.getElementById(id).scrollIntoView({ behavior: "smooth" });
-  };
+import { ArrowUpRight, Github, Linkedin, Sparkles } from "lucide-react";
+
+export default function Hero() {
+  const scrollTo = (id) => document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
   return (
-    <section
-      id="hero"
-      className=" reveal min-h-screen flex items-center justify-center px-6"
-    >
-      <div
-        className="relative w-full max-w-6xl rounded-3xl"
-      >
-        <div className="grid md:grid-cols-2 gap-12 items-center">
-
-          {/* LEFT CONTENT */}
-          <div className="reveal-left">
-            <span
-              className="inline-block mb-3 text-xs px-3 py-1 rounded-full font-semibolds text-emerald-700 right-card tags"
-            >
-              Open to Full-Time Opportunities
-            </span>
-
-            <h1
-              className="text-4xl md:text-5xl text-center md:text-left font-extrabold leading-tight mb-2 heading"
-            >
-              Hi, I'm{" "}
-              <span className="text-accent"
-              >
-                Bhumika
-              </span>
-            </h1>
-            <div className="mb-4">
-              <h2
-                className="text-xl text-center md:text-left font-semibold subheading"
-              >
-                Full Stack Developer
-              </h2>
-              <p>Specialized in MERN Stack & Backend Development</p>
-            </div>
-
-            <p
-              className="max-w-md mb-6 text-center md:text-left"
-            >
-              Computer Science graduate with hands-on experience building full-stack web applications, RESTful APIs, authentication systems, and AI-powered solutions using the MERN stack.
-            </p>
-
-            <div className="flex flex-wrap justify-center md:justify-start item-center text-sm gap-4 mb-6">
-              <a
-                href="/assets/Bhumika_Mourya.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <button
-                  className="px-4 py-2 rounded-full text-white font-semibold transition hover:scale-105 color-buttons">
-                  Download CV
-                </button>
-              </a>
-              <button onClick={() => scrollToSection("projects")}
-                className="px-4 py-2 rounded-full bg-slate-900 text-white  hover:bg-slate-800 transition">
-                View Projects
-              </button>
-            </div>
-
-            <div className="flex items-center gap-4 text-sm">
-              <span>Follow me:</span>
-
-              <a
-                href="https://github.com/bhumikamourya"
-                className="text-2xl hover:scale-110 transition"
-              >
-                <i className="fa-brands fa-github"></i>
-              </a>
-
-              <a
-                href="https://www.linkedin.com/in/bhumika-mourya-bb94672a4/"
-                className="text-2xl hover:scale-110 transition"
-              >
-                <i className="fa-brands fa-linkedin"></i>
-              </a>
+    <section id="hero" className="hero-section section-shell">
+      <div className="hero-topline reveal"><span className="eyebrow"><span className="eyebrow-dot" /> SOFTWARE DEVELOPER · INDIA</span><span className="hero-index">PORTFOLIO / 2026</span></div>
+      <div className="hero-grid">
+        <div className="hero-copy">
+          <p className="hero-kicker reveal">Hello, I'm Bhumika
+            <Sparkles size={15} />
+          </p>
+          <h1 className="hero-title reveal">I build digital<br /><span>experiences</span><i> that work.</i></h1>
+          <p className="hero-description reveal">A full-stack developer focused on thoughtful interfaces, dependable backend systems, and useful products that solve real problems.</p>
+          <div className="hero-actions reveal">
+            <button className="button button-dark" onClick={() => scrollTo("projects")}>Explore my work <ArrowUpRight size={17} /></button>
+            <a className="text-link" href="/assets/Bhumika_Mourya.pdf" target="_blank" rel="noreferrer">View resume <ArrowUpRight size={16} /></a>
+          </div>
+          <div className="hero-socials reveal">
+            <span>FIND ME ELSEWHERE</span>
+            <a href="https://github.com/bhumikamourya" target="_blank" rel="noreferrer" aria-label="GitHub"><Github size={18} /></a>
+            <a href="https://www.linkedin.com/in/bhumika-mourya-bb94672a4/" target="_blank" rel="noreferrer" aria-label="LinkedIn"><Linkedin size={18} /></a>
+          </div>
+        </div>
+        <div className="hero-visual reveal">
+          <div className="hero-photo-frame"><img src="/assets/profile.jpeg" alt="Portrait of Bhumika Mourya" className="hero-photo" />
+            <div className="photo-caption">
+              <span>BHUMIKA MOURYA</span>
+              <span>FULL-STACK DEVELOPER</span>
             </div>
           </div>
-
-          {/* RIGHT IMAGE CARD */}
-          <div className="flex justify-center mb-5 md:mt-0">
-            <div
-              className="relative rounded-2xl right-card shadow-2xl"
-            >
-              <img
-                src="/assets/profile.jpeg"
-                alt="Bhumika Mourya"
-                className="w-80 h-70 md:w-72 md:h-72 object-cover rounded-xl"
-              />
-            </div>
-          </div>
-
+          <div className="orbit orbit-one" aria-hidden="true" /><div className="orbit orbit-two" aria-hidden="true" />
+          <div className="vertical-label">DESIGN · DEVELOP · ITERATE</div>
         </div>
       </div>
     </section>
   );
-};
-
-export default Hero;
+}

@@ -1,42 +1,135 @@
+
+   /* LIGHT THEME (DEFAULT) */
+
 :root {
-  /*Background gradient (PAGE) */
-  --bg-gradient-from: #8e9eab;
-  --bg-gradient-to: #eef2f3;
+  color-scheme: light;
 
-  /*Glass / Card background (LIGHTER, SAME TONE) */
-  --glass-from: rgba(158, 172, 184, 0.7);
-  --glass-to: rgba(245, 247, 248, 0.8);
+  --paper: #f7f6f2;
+  --paper-deep: #eeede7;
+  --ink: #20211f;
+  --muted: #777971;
+  --line: #deded6;
 
-  /*Text colors */
-  --heading-color: #0f172a;      /* slate-900 */
-  --subheading-color: #334155;   /* slate-700 */
-  --body-text-color: #475569;    /* slate-600 */
-  --muted-text-color: #64748b;   /* slate-500 */
+  --blue: #344bd8;
+  --blue-dark: #2436b3;
 
-  /* Accent (brand highlight) */
-  --accent-from: #ec4899; /* pink-500 */
-  --accent-to: #f43f5e;   /* rose-500 */
+  --lime: #d7f36a;
+  --white: #fff;
 
-  /* Status / success */
-  --success-color: #059669; /* emerald-600 */
+  /* Theme surfaces */
+  --surface: #ffffff;
+  --surface-soft: #f1f0eb;
+  --nav-bg: rgba(247, 246, 242, 0.85);
 
-  /* Borders */
-  --border-light: rgba(255, 255, 255, 0.4);
+  /* Shadows */
+  --shadow: rgba(32, 33, 31, 0.08);
 
-  /* Motion */
-  --transition: all 0.4s ease;
+  /* Typography */
+  --font-body: 'DM Sans', sans-serif;
+  --font-display: 'Manrope', sans-serif;
+  --font-mono: 'DM Mono', monospace;
 }
 
-/* Optional dark mode (future-proof, not active yet) */
-.dark-mode {
-  --bg-gradient-from: #1e293b;
-  --bg-gradient-to: #020617;
 
-  --glass-from: rgba(30, 41, 59, 0.7);
-  --glass-to: rgba(15, 23, 42, 0.8);
+   /* DARK THEME */
 
-  --heading-color: #f8fafc;
-  --subheading-color: #e2e8f0;
-  --body-text-color: #cbd5f5;
-  --muted-text-color: #94a3b8;
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --paper: #191a23;
+  --paper-deep: #22232e;
+  --ink: #f4f3ee;
+  --muted: #a5a6b2;
+  --line: #353641;
+
+  --blue: #91a0ff;
+  --blue-dark: #7183f0;
+
+  --lime: #c9e86b;
+  --white: #ffffff;
+
+  /* Theme surfaces */
+  --surface: #242530;
+  --surface-soft: #2c2d39;
+  --nav-bg: rgba(25, 26, 35, 0.88);
+
+  /* Shadows */
+  --shadow: rgba(0, 0, 0, 0.25);
+}
+
+
+   /* SMOOTH THEME TRANSITIONS */
+
+body,
+nav,
+section,
+footer,
+article,
+.card {
+  transition:
+    background-color 0.35s ease,
+    color 0.35s ease,
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+
+   /* ANIMATED THEME TOGGLE */
+
+.theme-toggle {
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+  transition:
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.theme-toggle:hover {
+  transform: rotate(12deg) scale(1.08);
+  box-shadow: 0 5px 18px var(--shadow);
+}
+
+.theme-toggle-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: themeIconEnter 0.35s ease;
+}
+
+.theme-toggle-icon.dark {
+  color: var(--lime);
+}
+
+.theme-toggle-icon.light {
+  color: var(--blue);
+}
+
+@keyframes themeIconEnter {
+  from {
+    opacity: 0;
+    transform: rotate(-45deg) scale(0.5);
+  }
+
+  to {
+    opacity: 1;
+    transform: rotate(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-toggle,
+  .theme-toggle-icon {
+    animation: none;
+    transition: none;
+  }
 }

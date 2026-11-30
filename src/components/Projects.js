@@ -1,115 +1,27 @@
-import React from 'react';
-import ProjectCard from './ProjectCard';
-
-const Projects = () => {
-  const projects = [
-{
-title: "AI-Based Career Coach & Interview Preparation Platform",
-description:
-"AI-powered career guidance platform featuring resume analysis, skill-gap detection, career roadmap generation, progress tracking, and AI-generated interview preparation.",
-tech: [
-"React.js",
-"Redux",
-"Node.js",
-"Express.js",
-"MongoDB",
-"JWT",
-"Gemini AI",
-],
-github: "https://github.com/bhumikamourya/AI-Career-Coach",
-demo: "https://arynexa.netlify.app/",
-image: "/assets/aicareercoach.png",
-},
-
-{
-title: "Wanderlust – Property Rental Platform",
-description:
-"Full-stack property rental platform with authentication, listing management, reviews, image uploads, and Mapbox-based location services.",
-tech: [
-"Node.js",
-"Express.js",
-"MongoDB",
-"Passport.js",
-"Cloudinary",
-"Mapbox",
-],
-github: "https://github.com/bhumikamourya/WanderLust",
-demo: "https://wanderlust-project-3uh0.onrender.com/",
-image: "/assets/wanderlust.png",
-},
-
-{
-title: "Food Ordering Web App",
-description:
-"Full-stack food ordering application with user authentication, order management, and RESTful API integration.",
-tech: [
-"Node.js",
-"Express.js",
-"MongoDB",
-"JWT",
-"REST APIs",
-"MVC",
-],
-github: "https://github.com/bhumikamourya/Food-Ordering-application",
-demo: "",
-image: "/assets/foodweb.png",
-},
- {
-      title: 'Zerodha Clone',
-      description:
-        'Replica of the Zerodha stock trading platform featuring frontend UI, dashboard, and basic trading components using modern web stack.',
-      tech: ['React',
-        'JavaScript',
-        'Node.js',
-        'Express.js',
-        'MongoDB',
-        'REST APIs',
-        'CSS',
-        'Charting Libraries',
-        'Git'],
-      github: 'https://github.com/bhumikamourya/Zerodha_Clone',
-      demo: '',
-      image: '/assets/zerodha.png',
-    },
-     {
-      title: 'Health Monitoring Application',
-      description:
-        'Full-stack web application to track daily health metrics like water intake, calories, sleep, weight, heart rate, blood pressure, and more with user authentication and dashboard analytics.',
-      tech: ['React',
-        'JavaScript',
-        'Node.js',
-        'Express.js',
-        'MongoDB',
-        'Mongoose',
-        'JWT Authentication',
-        'REST APIs',
-        'Recharts',
-        'Axios',
-        'CSS',
-        'Git'],
-      github: 'https://github.com/bhumikamourya/health-monitoring-application',
-      demo: '',
-      image: '/assets/Htracker.png',
-    },
-  ];
-
-  return (
-    <section
-      id="projects"
-      className=" reveal min-h-screen px-6 py-24"
-    >
-      <h2
-        className="text-4xl font-extrabold text-center mb-16 heading">
-        PROJECTS
+import React from "react";
+import ProjectCard from "./ProjectCard";
+const projects = [
+  { number: "01", type: "AI · CAREER TECHNOLOGY", title: "AI Career Coach", description: "An AI-powered career guidance and interview preparation platform with resume analysis, skill-gap insights, learning roadmaps, progress tracking, and interview practice.", tech: ["React", "Redux", "Node.js", "Express", "MongoDB", "Gemini AI"], github: "https://github.com/bhumikamourya/AI-Career-Coach", demo: "https://arynexa.netlify.app/", image: "/assets/aicareercoach.png", featured: true },
+  { number: "02", type: "FULL-STACK · PROPERTY", title: "Wanderlust", description: "A property rental platform with user authentication, listing management, reviews, image uploads, and location-based discovery.", tech: ["Node.js", "Express", "MongoDB", "Passport.js", "Cloudinary", "Mapbox"], github: "https://github.com/bhumikamourya/WanderLust", demo: "https://wanderlust-project-3uh0.onrender.com/", image: "/assets/wanderLust.png" },
+  { number: "03", type: "FULL-STACK · FOOD", title: "Food Ordering App", description: "A food ordering application built around user authentication, order management, and REST API integration.", tech: ["Node.js", "Express", "MongoDB", "JWT", "REST APIs", "MVC"], github: "https://github.com/bhumikamourya/Food-Ordering-application", demo: "", image: "/assets/foodweb.png" },
+  { number: "04", type: "FRONTEND · FINTECH UI", title: "Zerodha Clone", description: "A trading-platform interface replica featuring a dashboard and core trading UI components, built to explore frontend structure and full-stack integration.", tech: ["React", "JavaScript", "Node.js", "Express", "MongoDB", "CSS"], github: "https://github.com/bhumikamourya/Zerodha_Clone", demo: "", image: "/assets/zerodha.png" },
+  { number: "05", type: "FULL-STACK · TRACKING", title: "Health Monitoring App", description: "A dashboard-based application for recording daily wellness metrics, with authentication and visual summaries for personal tracking.", tech: ["React", "Node.js", "Express", "MongoDB", "JWT", "Recharts"], github: "https://github.com/bhumikamourya/health-monitoring-application", demo: "", image: "/assets/Htracker.png" },
+];
+export default function Projects() {
+  return <section id="projects" className="section-shell content-section projects-section">
+    <div className="section-heading reveal">
+      <span className="section-number">
+        SELECTED WORK</span>
+      <span className="eyebrow">A FEW THINGS I'VE BUILT</span>
+    </div>
+    <div className="projects-intro reveal">
+      <h2>Ideas, meet<br />
+        <span>implementation.</span>
       </h2>
-
-      <div className="reveal max-w-7xl mx-auto grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
-        {projects.map((project, index) => (
-          <ProjectCard key={index} {...project} />
-        ))}
-      </div>
-    </section>
-  );
-};
-
-export default Projects;
+      <p>A selection of projects where I've explored product thinking, frontend experiences, backend workflows, and integrations.</p>
+    </div>
+    <div className="projects-list">{projects.map((project, index) =>
+      <ProjectCard key={project.number} {...project} reverse={index % 2 === 1} />)}
+    </div>
+  </section>;
+}

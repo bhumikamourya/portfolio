@@ -1,53 +1,16 @@
 import React from "react";
+import { ArrowUpRight } from "lucide-react";
 
-
-const About = () => {
+const highlights = ["Full-stack product development", "REST API design & integration", "Authentication and authorization", "AI-powered application features"];
+export default function About() {
   return (
-    <section
-      id="about"
-      className="reveal min-h-screen flex items-center justify-center px-6"
-    >
-      <div
-        className="relative w-full max-w-6xl rounded-3xl"
-      >
-        <div className="grid md:grid-cols-2 gap-14 items-center">
-
-          {/* LEFT CONTENT */}
-          <div className="reveal-left">
-            <h2
-              className="text-3xl md:text-4xl font-extrabold mb-6 tracking-wide heading"
-            >
-              ABOUT ME
-            </h2>
-
-            <p
-              className="mb-4 leading-relaxed"
-            >
-              Hi! I'm <span className="font-semibold">Bhumika</span>, a Full Stack Developer passionate about building scalable and user-focused web applications.
-            </p>
-
-            <p
-              className="mb-4 leading-relaxed"
-            >
-              I have hands-on experience developing complete applications using React.js, Node.js, Express.js, and MongoDB, including frontend interfaces, backend APIs, authentication systems, and database management.
-            </p>
-
-            <ul
-              className="space-y-2 text-sm"
-            >
-              <li>✦ MERN Stack Development</li>
-              <li>✦ REST API Development</li>
-              <li>✦ Authentication & Authorization</li>
-              <li>✦ AI-Powered Web Applications</li>
-              <li>✦ Continuous Learning & Problem Solving</li>
-            </ul>
-          </div>
-
-
-        </div>
+    <section id="about" className="section-shell content-section about-section">
+      <div className="section-heading reveal">
+        <span className="eyebrow">A LITTLE INTRODUCTION</span></div>
+      <div className="about-layout">
+        <div className="about-statement reveal"><h2>I enjoy turning<br /><span>complex ideas</span><br />into useful products.</h2><a className="text-link" href="mailto:bhumikamourya275@gmail.com">Start a conversation <ArrowUpRight size={16} /></a></div>
+        <div className="about-details reveal"><p className="about-lead">I'm Bhumika, a Computer Science graduate and full-stack developer who enjoys working across the product—from shaping a clear user experience to building the systems behind it.</p><p>I work primarily with the MERN stack and have built applications involving dashboards, authentication, database-backed workflows, and AI integrations. I value clean implementation, practical problem-solving, and learning by building.</p><div className="about-list-title">WHAT I BRING TO A TEAM</div><ul className="about-list">{highlights.map((item, i) => <li key={item}><span>0{i + 1}</span>{item}</li>)}</ul></div>
       </div>
     </section>
   );
-};
-
-export default About;
+}

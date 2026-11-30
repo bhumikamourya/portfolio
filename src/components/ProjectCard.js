@@ -1,85 +1,36 @@
 import React from "react";
-
-const ProjectCard = ({
-title,
-description,
-tech,
-github,
-demo,
-image,
-featured = false,
-}) => {
-return ( <div className="relative rounded-2xl overflow-hidden shadow-xl transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl card-bg flex flex-col h-full">
-
-  {/* Featured Badge */}
-  {featured && (
-    <span className="absolute top-3 right-3 px-3 py-1 text-xs font-bold rounded-full bg-yellow-400 text-black z-10">
-      Featured
-    </span>
-  )}
-
-  {/* Project Image */}
-  <div className="h-52 bg-black/10 flex items-center justify-center overflow-hidden">
-    <img
-      src={image}
-      alt={title}
-      className="h-full w-full object-cover transition-transform duration-500 hover:scale-105"
-    />
-  </div>
-
-  {/* Content */}
-  <div className="p-6 flex flex-col flex-grow">
-
-    {/* Title */}
-    <h3 className="text-lg font-bold mb-3 heading">
-      {title}
-    </h3>
-
-    {/* Description */}
-    <p className="text-sm leading-relaxed mb-5 flex-grow">
-      {description}
-    </p>
-
-    {/* Tech Stack */}
-    <div className="flex flex-wrap gap-2 mb-5">
-      {tech.slice(0, 6).map((item, index) => (
-        <span
-          key={index}
-          className="text-xs px-3 py-1 rounded-full tags"
-        >
-          {item}
+import { ArrowUpRight, Github } from "lucide-react";
+export default function ProjectCard({ number, type, title, description, tech, github, demo, image, featured, reverse }) {
+  return <article className={`project-row reveal ${reverse ? "project-row-reverse" : ""}`}>
+    <a className="project-image-link" href={demo || github} target="_blank" rel="noreferrer" aria-label={`Open ${title}`}>
+      <div className="project-image-wrap">
+        <img src={image} alt={`${title} project preview`} loading="lazy" />
+        <span className="project-image-arrow">
+          <ArrowUpRight size={23} />
         </span>
-      ))}
-    </div>
-
-    {/* Buttons */}
-    <div className="flex gap-3 mt-auto">
-
-      <a
-        href={github}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="px-4 py-2 text-xs font-semibold rounded-full text-white color-buttons transition hover:scale-105"
-      >
-        GitHub
-      </a>
-
-      {demo && (
-        <a
-          href={demo}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="px-4 py-2 text-xs font-semibold rounded-full border transition hover:scale-105"
-        >
-          Live Demo
+      </div>
+    </a>
+    <div className="project-copy">
+      <div className="project-meta">
+        <span>{number} / {type}
+        </span>{featured &&
+          <span className="featured-label">FEATURED PROJECT
+          </span>}</div>
+      <h3>{title}</h3>
+      <p>{description}</p>
+      <div className="project-tags">{tech.map((item) =>
+        <span key={item}>{item}</span>)}
+      </div>
+      <div className="project-links">
+        <a href={github} target="_blank" rel="noreferrer">
+          <Github size={16} /> Source code
+          <ArrowUpRight size={14} />
         </a>
-      )}
-
+        {demo &&
+          <a href={demo} target="_blank" rel="noreferrer">Live website
+            <ArrowUpRight size={14} />
+          </a>}
+      </div>
     </div>
-  </div>
-</div>
-
-);
-};
-
-export default ProjectCard;
+  </article>;
+}

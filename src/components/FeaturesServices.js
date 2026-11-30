@@ -1,75 +1,69 @@
-import { Code, Server, ShieldCheck, Rocket, Brain, Database } from "lucide-react";
-
+import React from "react";
+import { Code2, Server, BrainCircuit, ShieldCheck, Database, Workflow, ArrowUpRight } from "lucide-react";
+const features = [
+  {
+    icon: Code2,
+    no: "01",
+    title: "Full-stack development",
+    desc: "Building complete web experiences, connecting responsive interfaces with backend services and data."
+  },
+  {
+    icon: Server,
+    no: "02",
+    title: "Backend & APIs",
+    desc: "Creating RESTful endpoints, structuring application logic, and connecting client and server workflows."
+  },
+  {
+    icon: BrainCircuit,
+    no: "03",
+    title: "AI integration",
+    desc: "Exploring practical AI-powered features such as resume insights, career guidance, and interview practice."
+  },
+  {
+    icon: ShieldCheck,
+    no: "04",
+    title: "Auth & access control",
+    desc: "Implementing authentication, authorization, protected routes, and user-specific experiences."
+  },
+  {
+    icon: Database,
+    no: "05",
+    title: "Data modelling",
+    desc: "Working with databases, schemas, relationships, and persistence for application workflows."
+  },
+  {
+    icon: Workflow,
+    no: "06",
+    title: "Product problem-solving",
+    desc: "Breaking requirements into manageable features and iterating toward useful, reliable solutions."
+  },
+];
 export default function FeaturesServices() {
-  const features = [
-    {
-      icon: <Code className="w-6 h-6" />,
-      title: "Full-Stack Development",
-      desc: "Building end-to-end web applications using React.js, Node.js, Express.js, and MongoDB."
-    },
-    {
-      icon: <Server className="w-6 h-6" />,
-      title: "Backend Development",
-desc: "Designing RESTful APIs, authentication systems, and scalable server-side architecture."
-    },
-    {
-      icon: <Brain className="w-6 h-6" />,
-      title: "AI Integration",
-desc: "Integrating AI-powered features such as resume analysis, career recommendations, and interview preparation."
-    },
-    {
-      icon: <ShieldCheck className="w-6 h-6" />,
-      title: "Authentication & Security",
-desc: "Implementing JWT authentication, authorization, protected routes, and secure user workflows."
-    },
-    {
-      icon: <Database className="w-6 h-6" />,
-      title: "Database Management",
-desc: "Designing and managing MongoDB databases, schemas, and efficient data models."
-    },
-    {
-      icon: <Rocket className="w-6 h-6" />,
-      title: "Problem Solving",
-desc: "Developing practical software solutions that address real-world user needs."
-    }
-  ];
-
-  return (
-    <section
-      id="features"
-      className=" reveal relative py-24 px-6 "
-    >
-      <div className="max-w-7xl mx-auto">
-        {/* Heading */}
-        <div className="text-center mb-16">
-          <h2 className="text-4xl font-extrabold text-center mb-6 heading">
-            CORE EXPERTISE
-          </h2>
-          <p className="max-w-2xl mx-auto">
-            Areas where I have hands-on experience building full-stack applications and solving real-world problems.
-          </p>
-        </div>
-
-        {/* Cards */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-          {features.map((item, idx) => (
-            <div
-              key={idx}
-              className="reveal group relative rounded-2xl p-8 shadow-xl  transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl card-bg">
-              <div className="flex items-center justify-center w-12 h-12 rounded-xl bg-white/70 shadow mb-6 group-hover:scale-110 transition" >
-                {item.icon}
-              </div>
-
-              <h3 className="text-xl font-semibold mb-3 heading">
-                {item.title}
-              </h3>
-              <p className=" text-sm leading-relaxed" >
-                {item.desc}
-              </p>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
+  return <section id="expertise" 
+  className="section-shell content-section expertise-section">
+    <div className="section-heading reveal">
+      <span className="section-number">HOW I BUILD
+      </span>
+      <span className="eyebrow">AREAS OF FOCUS</span>
+    </div>
+    <div className="expertise-intro reveal">
+      <h2>From first idea<br />
+        <span>to working product.</span>
+      </h2>
+      <p>I enjoy the full development journey: understanding the need, shaping the experience, implementing the system, and refining the details.
+      </p>
+    </div>
+    <div className="expertise-grid">
+      {features.map(({ icon: Icon, no, title, desc }) =>
+        <article className="expertise-card reveal" key={no}>
+          <div className="expertise-card-top">
+            <span>{no}</span>
+            <Icon size={22} strokeWidth={1.6} />
+          </div>
+          <h3>{title}</h3>
+          <p>{desc}</p>
+          <ArrowUpRight className="expertise-arrow" size={18} />
+        </article>)}
+    </div>
+  </section>;
 }
